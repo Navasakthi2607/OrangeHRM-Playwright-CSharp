@@ -1,0 +1,20 @@
+# Build folders
+bin/
+obj/
+
+# Playwright
+.playwright/
+
+# Screenshots
+Screenshots/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Logs
+*.log
