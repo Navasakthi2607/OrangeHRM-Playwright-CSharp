@@ -18,11 +18,14 @@ namespace PlaywrightCSharp.Tests
             var loginData = TestDataReader.GetLoginData("ValidUser");
 
             await loginPage.Login(
-                ConfigReader.Username,
-                ConfigReader.Password);
+                loginData.Username,
+                loginData.Password);
+                Console.WriteLine($"Username: {loginData.Username}");
+Console.WriteLine($"Password: {loginData.Password}");
 
-            Assert.That(await Page.TitleAsync(), Does.Contain("OrangeHRM"));
-               //Assert.Fail("Testing Screenshot");
+            DashboardPage dashboardPage = new DashboardPage(Page);
+
+            Assert.That(await dashboardPage.IsDashboardDisplayed(), Is.True);
         }
     }
 }

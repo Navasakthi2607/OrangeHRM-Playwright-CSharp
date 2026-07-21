@@ -44,7 +44,20 @@ namespace PlaywrightCSharp.Base
                         });
                     break;
             }
-            Page = await Browser.NewPageAsync();
+            Page = await Browser.NewPageAsync(new BrowserNewPageOptions
+            {
+                ViewportSize = new ViewportSize
+                {
+                    Width = 1920,
+                    Height = 1080
+                }
+            });
+Browser = await Playwright.Chromium.LaunchAsync(
+    new BrowserTypeLaunchOptions
+    {
+        Headless = false,
+        SlowMo = 500
+    });
         }
         [TearDown]
         public async Task TearDown()

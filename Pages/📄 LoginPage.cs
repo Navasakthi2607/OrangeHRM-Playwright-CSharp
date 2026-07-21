@@ -1,15 +1,15 @@
 using Microsoft.Playwright;
 using PlaywrightCSharp.Config;
+using PlaywrightCSharp.Base;
 
 namespace PlaywrightCSharp.Pages
 {
-    public class LoginPage
+    public class LoginPage : BasePage
     {
-        private readonly IPage page;
 
-        public LoginPage(IPage page)
+        public LoginPage(IPage page) : base(page)
         {
-            this.page = page;
+            
         }
 
         // Locators
@@ -23,11 +23,14 @@ namespace PlaywrightCSharp.Pages
            await page.GotoAsync(ConfigReader.ApplicationUrl);
         }
 
-        public async Task Login(string username, string password)
-        {
-            await Username.FillAsync(username);
-            await Password.FillAsync(password);
-            await LoginButton.ClickAsync();
-        }
+       public async Task Login(string username, string password)
+{
+    await Fill(Username, username);
+    await Fill(Password, password);
+
+    await LoginButton.ClickAsync();
+
+    await page.WaitForURLAsync("**/dashboard/index");
+}
     }
 }
